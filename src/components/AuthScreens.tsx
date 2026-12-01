@@ -153,7 +153,7 @@ export function LoginScreen({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [recovering, setRecovering] = useState(false);
-  // A BizPos owner with no Hub login yet: offer their own company, no new signup.
+  // A BizEazy POS owner with no Hub login yet: offer their own company, no new signup.
   const [offer, setOffer] = useState<string | null>(null);
 
   const submit = async (e: React.FormEvent) => {
@@ -184,7 +184,7 @@ export function LoginScreen({
           {error && <ErrorNote message={error} />}
           <p className="text-sm font-bold text-ink-900 dark:text-white">Use {offer} in BizEazy Hub?</p>
           <p className="text-xs text-ink-600 dark:text-ink-300 mt-1.5 leading-relaxed">
-            You run {offer} on BizPos. The Hub adds invoices, quotations, payroll and staff for the same company
+            You run {offer} on BizEazy POS. The Hub adds invoices, quotations, payroll and staff for the same company
             and branches. You'll be its Hub admin; nothing new to sign up for.
           </p>
           <button type="button" onClick={acceptOffer} disabled={busy} className={`${BUTTON} mt-4`}>

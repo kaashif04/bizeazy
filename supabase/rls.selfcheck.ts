@@ -112,7 +112,7 @@ ok((await as(admin, `select 1 from public.hub_records where id = 'PAY-1'`)).leng
 ok((await as(rival, `select * from public.hub_records`)).length === 0, 'another company sees none of A\'s records');
 ok((await as(rival, `select * from public.hub_users`)).length === 1, 'another company sees only its own people');
 ok((await as(rival, `select public.hub_session()->'company'->>'name' as n`))[0].n === 'B Sdn Bhd', 'a Hub user sees their own company through hub_session()');
-ok((await as(rival, `select * from public.companies`)).length === 0, '…the core table itself is BizPos-only, so nothing leaks through it');
+ok((await as(rival, `select * from public.companies`)).length === 0, '…the core table itself is BizEazy POS-only, so nothing leaks through it');
 ok(await fails(rival, `insert into public.hub_records (company_id, kind, id, data) values ($1, 'invoices', 'X', '{}')`, [A]),
    'writing into another company\'s book is refused');
 await as(rival, ...change([], [{ kind: 'invoices', id: 'INV-1' }]));
@@ -322,7 +322,7 @@ ok((await sql(`select count(*)::int n from public.outlet_settings s join public.
 ok((await as(admin, `select name from public.hub_branches()`)).length === 3, 'a Hub user lists their branches');
 ok((await as(rival, `select name from public.hub_branches()`)).every((b: any) => !/Bistro|Kiya/.test(b.name)), "…and never another company's");
 ok(await fails(clerk, `select 1 from public.outlets`) || (await as(clerk, `select 1 from public.outlets`)).length === 0,
-   'the outlets table itself stays BizPos-only');
+   'the outlets table itself stays BizEazy POS-only');
 ok(await fails(clerk, `select public.hub_replace_config('{}'::jsonb)`), 'only the settings module changes branches');
 
 // Apps.
@@ -332,7 +332,7 @@ ok((await as(admin, `select public.hub_session()->'apps' as a`))[0].a.join() ===
 const st = (await as(staff, `select public.hub_session() as s`))[0].s;
 ok(st.user.role === 'staff' && st.user.employee_id === 'EMP-1' && st.company.id === A, 'hub_session describes a staff login');
 
-// POS → Hub: a BizPos owner of company C starts using the Hub. C has a POS branch the Hub has never seen.
+// POS → Hub: a BizEazy POS owner of company C starts using the Hub. C has a POS branch the Hub has never seen.
 const C = '00000000-0000-0000-0000-00000000000c';
 const posOwner = '00000000-0000-0000-0000-000000000007', posManager = '00000000-0000-0000-0000-000000000008';
 await db.exec(`
@@ -361,7 +361,7 @@ ok((await as(posOwner, `select 1 from public.hub_records`)).length === 0, "…an
 
 // Hub → POS (the platform's functions, now that hub_users exists): A's admin sets up the POS.
 const cand = (await as(admin, `select public.hub_link_candidates() as c`))[0].c;
-ok(cand.company.id === A && cand.branches.length === 3, 'BizPos offers the Hub admin their company and branches');
+ok(cand.company.id === A && cand.branches.length === 3, 'BizEazy POS offers the Hub admin their company and branches');
 ok((await as(clerk, `select public.hub_link_candidates() as c`))[0].c === null, '…not a Hub member who is not an admin');
 const main = (await sql(`select id from public.outlets where company_id = $1 and hub_key = 'main'`, [A]))[0].id;
 await as(admin, `select public.pos_link_from_hub($1::uuid, null)`, [main]);

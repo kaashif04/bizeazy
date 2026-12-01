@@ -6,7 +6,7 @@
  */
 import { createClient } from '@supabase/supabase-js';
 
-// The shared Biz database (BizPos, BizEazy Hub, BizWallet). The old BizEazy
+// The shared Biz database (BizEazy POS, BizEazy Hub, BizEazy Wallet). The old BizEazy
 // project (rtleeehglawquekygfoh) is kept read-only as the fallback.
 const SUPABASE_URL = import.meta.env?.VITE_BIZ_SUPABASE_URL || 'https://tckbrppvsojrftaymjbf.supabase.co';
 const SUPABASE_KEY = import.meta.env?.VITE_BIZ_SUPABASE_KEY || 'sb_publishable_Iq-flWl3xvnqQEWca4GBwg_-achqBfC';
@@ -45,8 +45,8 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
 
 /**
  * Hub logins use a User ID, mapped to an internal address (mirrors
- * supabase/functions/accounts). BizPos owners sign in with their real email,
- * so anything with an @ is used as it is — the same rule as BizPos's login.
+ * supabase/functions/accounts). BizEazy POS owners sign in with their real email,
+ * so anything with an @ is used as it is — the same rule as BizEazy POS's login.
  */
 export const loginEmail = (userId: string) => {
   const id = userId.trim().toLowerCase();

@@ -51,9 +51,9 @@ import { LogoMark } from './components/ui/Logo';
 import { CONFIRMED_EVENT, Confirmation } from './utils/confirm';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
-// BizPos, for companies that use it too (company_apps has 'pos').
-const ACCOUNTING_URL = 'https://bizaccounting.vercel.app';
-const POS_URL = (import.meta as any).env?.VITE_POS_URL || 'https://bizpos-bice.vercel.app';
+// BizEazy POS, for companies that use it too (company_apps has 'pos').
+const ACCOUNTING_URL = 'https://bizeazy-accounting.vercel.app';
+const POS_URL = (import.meta as any).env?.VITE_POS_URL || 'https://bizeazy-pos.vercel.app';
 
 type AppView = 'hub' | 'invoicing' | 'payroll' | 'quotations' | 'reports' | 'team';
 type AuthStatus = 'loading' | 'unauthenticated' | 'authenticated';
@@ -426,7 +426,7 @@ function Sidebar({
   user: SessionUser | null;
   companyName: string;
   allowed: (v: AppView | ModuleName) => boolean;
-  /** Set when the company also uses BizPos. */
+  /** Set when the company also uses BizEazy POS. */
   posUrl?: string;
   /** Set when the user has the Accounting module. */
   accountingUrl?: string;

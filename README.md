@@ -21,7 +21,7 @@ The Supabase URL and publishable key are built in (`src/supabase.ts`); set
 
 - **Frontend** — `src/`, deployed to Vercel (auto-deploys on push to `main`).
 - **Database** — the shared Biz database (Supabase `tckbrppvsojrftaymjbf`, Singapore),
-  also used by BizPos and BizWallet. Its schema lives **only** in `~/biz-platform`
+  also used by BizEazy POS and BizEazy Wallet. Its schema lives **only** in `~/biz-platform`
   (BizEazy's part: `supabase/migrations/20261009000010_bizeazy_hub.sql`). Here, BizEazy's
   tables are `hub_users`, `hub_config`, `hub_records`, the attendance/leave/shift tables,
   and every function is `hub_*`. `supabase/migrations_legacy/` is the old project's

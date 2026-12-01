@@ -47,12 +47,12 @@ export interface Session {
 }
 
 /**
- * A BizPos owner signed in who has no Hub login yet. The sign-in screen offers
+ * A BizEazy POS owner signed in who has no Hub login yet. The sign-in screen offers
  * "Use <company>" (linkFromPos); nothing is created until they accept.
  */
 export class LinkOffer extends Error {
   constructor(public companyName: string) {
-    super(`${companyName} uses BizPos. Use it in BizEazy Hub too?`);
+    super(`${companyName} uses BizEazy POS. Use it in BizEazy Hub too?`);
   }
 }
 const NO_HUB = 'This sign-in has no BizEazy Hub account. Ask your company administrator.';
@@ -164,7 +164,7 @@ export async function login(userId: string, password: string, remember: boolean)
   return session;
 }
 
-/** A BizPos owner accepts the LinkOffer: an admin Hub login in their own company. */
+/** A BizEazy POS owner accepts the LinkOffer: an admin Hub login in their own company. */
 export async function linkFromPos(remember: boolean): Promise<Session> {
   const { error } = await supabase.rpc('hub_link_from_pos');
   if (error) throw new Error(error.message);

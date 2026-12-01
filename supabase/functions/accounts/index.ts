@@ -13,7 +13,7 @@
  * Deployed with verify_jwt off because registerCompany and checkUserId are
  * public; the admin actions verify the caller's token below.
  *
- * Shared database: logins are BizEazy's `hub_users` (BizPos staff are
+ * Shared database: logins are BizEazy's `hub_users` (BizEazy POS staff are
  * `profiles`, never read here). Every account created here is marked
  * user_metadata.app = 'hub'. A new company's first branch (hub_config 'main')
  * becomes a shared outlet, and its first login adds company_apps 'hub', both by
